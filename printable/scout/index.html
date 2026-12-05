@@ -8,6 +8,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Inter:wght@400;500;600;700&family=Lora:wght@700&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style id="dynamicPageStyle">
+    @page {
+      size: letter portrait;
+      margin: 0;
+    }
+  </style>
   <style>
     :root {
       --bg-app: #f8fafc;
@@ -35,7 +41,6 @@
       flex-direction: column;
     }
 
-    /* Top Control Bar */
     .topbar {
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
@@ -106,7 +111,6 @@
       border-color: var(--accent-hover);
     }
 
-    /* Main Workspace */
     .workspace {
       display: grid;
       grid-template-columns: 360px 1fr;
@@ -114,7 +118,6 @@
       min-height: 0;
     }
 
-    /* Left Sidebar Controls */
     .sidebar {
       background: var(--bg-panel);
       border-right: 1px solid var(--border);
@@ -207,7 +210,6 @@
       margin: 2px 0;
     }
 
-    /* Preview Area */
     .preview-stage {
       padding: 32px 24px;
       display: flex;
@@ -218,7 +220,6 @@
       background: #f1f5f9;
     }
 
-    /* Printable Sheet (Exact Match to Rampage FTC BIOBUZZ Scouting Sheets (3).pdf) */
     .sheet-wrapper {
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
       background: #ffffff;
@@ -232,7 +233,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 0.36in 0.40in 0.55in 0.40in;
+      justify-content: space-between;
+      padding: 0.40in 0.44in 0.52in 0.44in;
       color: var(--ink-dark);
       user-select: none;
     }
@@ -242,23 +244,23 @@
       height: 297mm;
     }
 
-    /* Top Bordered Header Box */
     .header-box {
       width: 100%;
       border: 3.5px solid #000000;
-      padding: 20px 24px 22px 24px;
+      padding: 22px 24px 24px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       background: #ffffff;
+      flex-shrink: 0;
     }
 
     .header-kicker {
       font-family: 'Fredoka', 'Arial Rounded MT Bold', sans-serif;
       font-weight: 700;
-      font-size: 23px;
+      font-size: 24px;
       letter-spacing: 0.03em;
       color: #000000;
       text-transform: uppercase;
@@ -269,7 +271,7 @@
     .header-title {
       font-family: 'Fredoka', 'Arial Rounded MT Bold', sans-serif;
       font-weight: 700;
-      font-size: 62px;
+      font-size: 64px;
       letter-spacing: 0.01em;
       color: #000000;
       line-height: 1.02;
@@ -278,7 +280,7 @@
     .header-team {
       font-family: 'Fredoka', 'Arial Rounded MT Bold', sans-serif;
       font-weight: 700;
-      font-size: 22px;
+      font-size: 23px;
       color: #1e293b;
       margin-top: 8px;
       letter-spacing: 0.01em;
@@ -288,28 +290,26 @@
       display: none;
     }
 
-    /* Prompt Text Below Header Box */
     .prompt-message {
       font-family: 'Lora', Georgia, 'Times New Roman', serif;
       font-weight: 700;
-      font-size: 27px;
+      font-size: 28px;
       line-height: 1.32;
       color: var(--ink-dark);
       text-align: center;
       max-width: 92%;
-      margin-top: 28px;
+      margin-top: 22px;
       white-space: pre-wrap;
       word-break: break-word;
     }
 
-    /* Center Large QR Code Area */
     .qr-section {
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px 0;
+      padding: 12px 0;
       width: 100%;
     }
 
@@ -325,25 +325,24 @@
     #qrcode img,
     #qrcode canvas {
       display: block;
-      width: 340px !important;
-      height: 340px !important;
+      width: 360px !important;
+      height: 360px !important;
     }
 
-    /* Bottom Footer Block */
     .footer-block {
       width: 100%;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
-      margin-top: auto;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .footer-cta-title {
       font-family: 'Lora', Georgia, 'Times New Roman', serif;
       font-weight: 700;
-      font-size: 21px;
+      font-size: 22px;
       color: var(--ink-dark);
       line-height: 1.25;
     }
@@ -351,7 +350,7 @@
     .footer-cta-sub {
       font-family: 'Lora', Georgia, 'Times New Roman', serif;
       font-weight: 700;
-      font-size: 16.5px;
+      font-size: 17px;
       color: var(--ink-dark);
       line-height: 1.3;
     }
@@ -359,22 +358,24 @@
     .footer-courtesy {
       font-family: 'Lora', Georgia, 'Times New Roman', serif;
       font-weight: 700;
-      font-size: 15.5px;
+      font-size: 16px;
       letter-spacing: 0.03em;
       color: var(--ink-dark);
       text-transform: uppercase;
-      margin-top: 22px;
+      margin-top: 18px;
     }
 
-    /* Print Styles */
+    /* Full-Page Print Fit Fix */
     @media print {
-      @page {
-        margin: 0;
-        size: auto;
-      }
-
-      body {
+      html, body {
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
         background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
 
       .topbar,
@@ -384,23 +385,42 @@
 
       .workspace {
         display: block !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
 
       .preview-stage {
+        display: block !important;
+        width: 100vw !important;
+        height: 100vh !important;
         padding: 0 !important;
+        margin: 0 !important;
         background: #ffffff !important;
-        overflow: visible !important;
+        overflow: hidden !important;
       }
 
       .sheet-wrapper {
         box-shadow: none !important;
-        margin: 0 auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
       }
 
-      .sheet {
-        width: 100% !important;
+      .sheet,
+      .sheet.a4 {
+        width: 100vw !important;
         height: 100vh !important;
-        page-break-after: avoid;
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+        margin: 0 !important;
+        transform: none !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
       }
     }
 
@@ -427,7 +447,7 @@
     </div>
     <div class="topbar-actions">
       <button type="button" class="btn" id="resetAllBtn">Reset Defaults</button>
-      <button type="button" class="btn btn-primary" onclick="window.print()">
+      <button type="button" class="btn btn-primary" id="printBtn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="6 9 6 2 18 2 18 9"></polyline>
           <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
@@ -486,27 +506,23 @@
     <section class="preview-stage">
       <div class="sheet-wrapper">
         <div class="sheet" id="printableSheet">
-          <!-- Top Framed Title Box -->
           <div class="header-box">
             <div class="header-kicker">FTC BIOBUZZ</div>
             <div class="header-title">E-Scouting</div>
             <div class="header-team" id="displayTeamLine"></div>
           </div>
 
-          <!-- Editable Alliance Prompt -->
           <div class="prompt-message" id="displayPrompt">To help us be better alliances for each other, please fill out this form on behalf of your team by scanning the QR Code!</div>
 
-          <!-- Large Centered QR Code -->
           <div class="qr-section">
             <div class="qr-frame">
               <div id="qrcode"></div>
             </div>
           </div>
 
-          <!-- Fixed Footer -->
           <div class="footer-block">
             <div class="footer-cta-title">Want to set up E-scouting for your team?</div>
-            <div class="footer-cta-sub">Go to https://rampage.is-cool.dev (remember the hyphen) and scroll to the E-scouting sheet resource.</div>
+            <div class="footer-cta-sub">Check the box at the bottom when you go to submit the form!</div>
             <div class="footer-courtesy">COURTESY URL RAMPAGE #30824</div>
           </div>
         </div>
@@ -527,15 +543,22 @@
     const displayTeamLine = document.getElementById("displayTeamLine");
     const displayPrompt = document.getElementById("displayPrompt");
     const printableSheet = document.getElementById("printableSheet");
+    const dynamicPageStyle = document.getElementById("dynamicPageStyle");
     const qrContainer = document.getElementById("qrcode");
+
+    function updatePageSize() {
+      const isA4 = paperSizeSelect.value === "a4";
+      printableSheet.classList.toggle("a4", isA4);
+      dynamicPageStyle.textContent = `@page { size: ${isA4 ? "A4 portrait" : "letter portrait"}; margin: 0; }`;
+    }
 
     function renderQRCode(url) {
       const targetUrl = (url || "").trim() || DEFAULT_URL;
       qrContainer.innerHTML = "";
       new QRCode(qrContainer, {
         text: targetUrl,
-        width: 340,
-        height: 340,
+        width: 360,
+        height: 360,
         colorDark: "#000000",
         colorLight: "#ffffff",
         correctLevel: QRCode.CorrectLevel.M
@@ -566,13 +589,11 @@
     teamNumberInput.addEventListener("input", updateTeamDisplay);
     promptInput.addEventListener("input", updatePromptDisplay);
     qrUrlInput.addEventListener("input", () => renderQRCode(qrUrlInput.value));
+    paperSizeSelect.addEventListener("change", updatePageSize);
 
-    paperSizeSelect.addEventListener("change", () => {
-      if (paperSizeSelect.value === "a4") {
-        printableSheet.classList.add("a4");
-      } else {
-        printableSheet.classList.remove("a4");
-      }
+    document.getElementById("printBtn").addEventListener("click", () => {
+      updatePageSize();
+      window.print();
     });
 
     document.getElementById("resetPromptBtn").addEventListener("click", () => {
@@ -586,13 +607,13 @@
       qrUrlInput.value = DEFAULT_URL;
       promptInput.value = DEFAULT_PROMPT;
       paperSizeSelect.value = "letter";
-      printableSheet.classList.remove("a4");
+      updatePageSize();
       updateTeamDisplay();
       updatePromptDisplay();
       renderQRCode(DEFAULT_URL);
     });
 
-    // Initial render
+    updatePageSize();
     updateTeamDisplay();
     updatePromptDisplay();
     renderQRCode(qrUrlInput.value);
