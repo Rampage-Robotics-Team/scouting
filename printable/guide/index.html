@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FTC BIOBUZZ™ Parent &amp; Spectator Guide Customizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #f8fafc;
+      --bg-panel: #ffffff;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --navy-header: #123249;
+      --teal-bar: #0ea5e9;
+      --amber-bar: #d97706;
+      --purple-box: #6422b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Control Bar */
+    .topbar {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text-main);
+    }
+
+    .topbar-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    /* Workspace Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* Left Sidebar Controls */
+    .sidebar {
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow-y: auto;
+    }
+
+    .section-heading {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .reset-link:hover {
+      text-decoration: underline;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    .upload-dropzone {
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .upload-dropzone:hover,
+    .upload-dropzone.dragover {
+      border-color: var(--accent);
+      background: #f0f9ff;
+    }
+
+    .upload-dropzone-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .upload-dropzone-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 2px 0;
+    }
+
+    /* Preview Stage */
+    .preview-stage {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: auto;
+      background: #f1f5f9;
+    }
+
+    .sheet-wrapper {
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+      background: #ffffff;
+    }
+
+    /* Printable Guide Sheet (8.5in x 11in) - Full-Page Proportions */
+    .sheet {
+      width: 8.5in;
+      height: 11in;
+      background: #ffffff;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #1e293b;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .sheet.a4 {
+      width: 210mm;
+      height: 297mm;
+    }
+
+    /* Top Dark Navy Header Banner */
+    .guide-header {
+      background: var(--navy-header);
+      height: 1.56in;
+      padding: 0 0.40in;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .guide-main-title {
+      font-family: 'Oswald', Impact, sans-serif;
+      font-weight: 700;
+      font-size: 35px;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+      line-height: 1.05;
+    }
+
+    .header-right-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 100%;
+      padding-top: 6px;
+    }
+
+    /* Top Right Logo / Photo Box */
+    .logo-slot {
+      width: 1.14in;
+      height: 1.14in;
+      background: var(--purple-box);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.03em;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .logo-slot.has-logo {
+      background: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .logo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .header-courtesy-tag {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    /* Cheering On & League Section */
+    .cheering-section {
+      padding: 0.22in 0.40in 0.10in 0.40in;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .fill-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: nowrap;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .fill-label {
+      white-space: nowrap;
+    }
+
+    .fill-blank {
+      display: inline-block;
+      min-width: 215px;
+      border-bottom: 2px dashed #0f172a;
+      padding: 0 8px 2px 8px;
+      font-weight: 700;
+      color: #0284c7;
+      text-align: center;
+      line-height: 1.15;
+      min-height: 22px;
+    }
+
+    .fill-blank.num-blank {
+      min-width: 120px;
+    }
+
+    .fill-blank.league-blank {
+      min-width: 240px;
+    }
+
+    .fill-blank:empty {
+      color: transparent;
+    }
+
+    /* Main Two-Column Body - Stretches cleanly across page height */
+    .guide-columns {
+      display: grid;
+      grid-template-columns: 1fr 1.04fr;
+      gap: 0.34in;
+      padding: 0.12in 0.40in 0.12in 0.40in;
+      flex: 1;
+      align-content: space-between;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 14px;
+    }
+
+    .guide-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .block-heading {
+      font-size: 13.8px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #0f172a;
+      letter-spacing: 0.015em;
+    }
+
+    .block-heading.amber {
+      color: #d97706;
+    }
+
+    .block-heading.teal {
+      color: #0284c7;
+    }
+
+    .accent-bar {
+      width: 32px;
+      height: 3.5px;
+      background: var(--teal-bar);
+      border-radius: 2px;
+      margin: 4px 0 9px 0;
+    }
+
+    .accent-bar.amber {
+      background: var(--amber-bar);
+    }
+
+    .block-copy {
+      font-size: 11.1px;
+      line-height: 1.42;
+      color: #334155;
+    }
+
+    .sub-item {
+      margin-bottom: 9px;
+    }
+
+    .sub-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .sub-title {
+      font-size: 10.6px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #1e293b;
+      margin-bottom: 2px;
+    }
+
+    .sub-text {
+      font-size: 10.7px;
+      line-height: 1.38;
+      color: #334155;
+    }
+
+    /* Footer */
+    .guide-footer {
+      padding: 0.08in 0.40in 0.22in 0.40in;
+      font-size: 11px;
+      font-weight: 600;
+      color: #334155;
+      flex-shrink: 0;
+    }
+
+    /* Print Styles - Full-Bleed 8.5 x 11 Page Fill */
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0;
+      }
+
+      html, body {
+        width: 8.5in;
+        height: 11in;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .topbar,
+      .sidebar {
+        display: none !important;
+      }
+
+      .workspace {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .preview-stage {
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+
+      .sheet-wrapper {
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 8.5in !important;
+        height: 11in !important;
+      }
+
+      .sheet {
+        width: 8.5in !important;
+        height: 11in !important;
+        margin: 0 !important;
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+
+      .sheet.a4 {
+        width: 210mm !important;
+        height: 297mm !important;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .sheet {
+        transform: scale(0.75);
+        transform-origin: top center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">
+      <span>FTC BIOBUZZ™ Parent &amp; Spectator Guide</span>
+      <span class="topbar-badge">Printable</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn" id="resetAllBtn">Reset All</button>
+      <button type="button" class="btn btn-primary" onclick="window.print()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print / Save PDF
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <div>
+        <div class="section-heading">Team Customization</div>
+        <p class="hint">Upload your team logo and enter your team and league details to personalize your spectator handout.</p>
+      </div>
+
+      <!-- Team Logo Upload -->
+      <div class="field-group">
+        <div class="field-header">
+          <label for="logoFileInput">Team Logo (Top Right Box)</label>
+          <button type="button" class="reset-link" id="removeLogoBtn" style="display: none;">Remove Logo</button>
+        </div>
+        <label class="upload-dropzone" id="uploadDropzone" for="logoFileInput">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span class="upload-dropzone-title" id="uploadLabelText">Click or drag image to upload</span>
+          <span class="upload-dropzone-sub">PNG, JPG, SVG, or WebP (square works best)</span>
+        </label>
+        <input type="file" id="logoFileInput" accept="image/*" style="display: none;" />
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Cheering On Team Name & Number -->
+      <div class="field-group">
+        <label for="teamNameInput">Cheering on Team (Name)</label>
+        <input type="text" id="teamNameInput" placeholder="e.g., URL Rampage" value="" />
+      </div>
+
+      <div class="field-group">
+        <label for="teamNumberInput">Team # (Number)</label>
+        <input type="text" id="teamNumberInput" placeholder="e.g., 30824" value="" />
+      </div>
+
+      <!-- Editable Our League Field -->
+      <div class="field-group">
+        <label for="leagueInput">Our League</label>
+        <input type="text" id="leagueInput" placeholder="e.g., Alberta Central League" value="" />
+        <span class="hint">Leave any field blank if you want to hand-write on the dashed lines after printing.</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="field-group">
+        <label for="logoFitSelect">Logo Fit Mode</label>
+        <select id="logoFitSelect">
+          <option value="contain" selected>Fit Entire Logo (Contain)</option>
+          <option value="cover">Fill Box (Cover / Crop)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="paperSizeSelect">Paper Size</label>
+        <select id="paperSizeSelect">
+          <option value="letter" selected>US Letter (8.5 × 11 in)</option>
+          <option value="a4">A4 (210 × 297 mm)</option>
+        </select>
+      </div>
+    </aside>
+
+    <section class="preview-stage">
+      <div class="sheet-wrapper">
+        <div class="sheet" id="printableSheet">
+          <!-- Top Dark Navy Banner -->
+          <div class="guide-header">
+            <div class="guide-main-title">Parent &amp; Spectator Guide: FTC BIOBUZZ™</div>
+            <div class="header-right-stack">
+              <div class="logo-slot" id="logoSlot" title="Click to upload team logo">
+                <span id="logoPlaceholderText">UPLOAD<br />PHOTO<br />HERE</span>
+              </div>
+              <div class="header-courtesy-tag">Courtesy: URL RAMPAGE #30824</div>
+            </div>
+          </div>
+
+          <!-- Cheering On & League Lines -->
+          <div class="cheering-section">
+            <div class="fill-row">
+              <span class="fill-label">Cheering on Team:</span>
+              <span class="fill-blank" id="displayTeamName"></span>
+              <span class="fill-label">#</span>
+              <span class="fill-blank num-blank" id="displayTeamNumber"></span>
+            </div>
+            <div class="fill-row">
+              <span class="fill-label">Our League:</span>
+              <span class="fill-blank league-blank" id="displayLeague"></span>
+            </div>
+          </div>
+
+          <!-- Two-Column Game & Tournament Guide -->
+          <div class="guide-columns">
+            <!-- Left Column -->
+            <div class="col-stack">
+              <div class="guide-block">
+                <div class="block-heading">WHAT IS THE GAME? BIOBUZZ™</div>
+                <div class="accent-bar"></div>
+                <p class="block-copy">
+                  In BIOBUZZ, two alliances of two robots each (Red Alliance vs. Blue Alliance) compete on a 12' × 12' field. Robots act like pollinators in an ecosystem, collecting Pollen (3-inch yellow/plastic balls) and Nectar (larger, heavier alliance-colored game pieces) to tip Hives, claim Flowers, and tend Gardens.
+                </p>
+              </div>
+
+              <div class="guide-block">
+                <div class="block-heading">HOW A MATCH WORKS</div>
+                <div class="accent-bar"></div>
+
+                <div class="sub-item">
+                  <div class="sub-title">AUTONOMOUS - FIRST 30 SECONDS</div>
+                  <div class="sub-text">Drivers put their controllers down! Robots run completely on pre-programmed code and sensors. Goal: Leave the starting wall, launch pre-loaded Pollen into the Hive, and park in the Loading Zone.</div>
+                </div>
+
+                <div class="sub-item">
+                  <div class="sub-title">TRANSITION - 8 SECONDS</div>
+                  <div class="sub-text">Robots pause while human drivers pick up their game controllers.</div>
+                </div>
+
+                <div class="sub-item">
+                  <div class="sub-title">DRIVER-CONTROLLED / TELEOP - 2 MINUTES</div>
+                  <div class="sub-text">Two student drivers per team operate the robot. Goal: Rapidly collect Pollen and Nectar from the field and launch them into their alliance's Hive.</div>
+                </div>
+
+                <div class="sub-item">
+                  <div class="sub-title">FINAL 60 SECONDS - ENDGAME PUSH</div>
+                  <div class="sub-text">Flowers (tall scoring tubes along the field walls) open up for scoring, and additional Nectar enters play. Goal: Drop Nectar and Pollen into Flowers to claim ownership of them, push extra pieces into the floor Garden, and park back in the Loading Zone before the buzzer.</div>
+                </div>
+              </div>
+
+              <div class="guide-block">
+                <div class="block-heading amber">WHY RANKING POINTS (RP) MATTER</div>
+                <div class="accent-bar amber"></div>
+                <p class="block-copy">
+                  Winning a match earns 3 Ranking Points. However, alliances can also earn bonus Ranking Points even if they lose—by hitting threshold numbers of Hive Tips (4 tips = 1 RP; 7 tips = 2 RP) or Auto/Parking points (16+ pts = 1 RP). Seeding for the playoffs is based on average Ranking Points!
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-stack">
+              <div class="guide-block">
+                <div class="block-heading">QUICK SCORING CHEAT SHEET</div>
+                <div class="accent-bar"></div>
+
+                <div class="sub-item">
+                  <div class="sub-title">WATCH FOR THESE BIG PLAYS ON THE FIELD:</div>
+                </div>
+
+                <div class="sub-item">
+                  <div class="sub-title">HIVE TIP - 20 PTS</div>
+                  <div class="sub-text">Each alliance has a giant seesaw-like Hive with two baskets (Cells). When a robot launches enough weight into the upper basket (~8 Pollen or a mix with heavy Nectar), the Hive tips over, dumping the balls and swinging the other basket up!</div>
+                </div>
+
+                <div class="sub-item">
+                  <div class="sub-title">ELEMENTS LEFT IN HIVE - 2 PTS EACH</div>
+                  <div class="sub-text">Any Pollen or Nectar still sitting inside the upward-facing basket when the final buzzer sounds.</div>
+                </div>
+
+                <div class="sub-item">
+                  <div class="sub-title">FLOWER OWNERSHIP - 2 PTS / PIECE</div>
+                  <div class="sub-text">Whichever alliance places the highest Nectar inside a Flower tube owns it and scores 2 points for every ball inside that Flower (even the opponent's!).</div>
+                </div>
+
+                <div class="sub-item">
+                  <div class="sub-title">BOTTOM NECTAR BONUS - 5 PTS</div>
+                  <div class="sub-text">Earned by the alliance whose Nectar sits at the very bottom of a Flower.</div>
+                </div>
+
+                <div class="sub-item">
+                  <div class="sub-title">GARDEN SCORING - 1 PT EACH</div>
+                  <div class="sub-text">Any Pollen or Nectar resting inside your alliance's floor Garden zone at the end.</div>
+                </div>
+
+                <div class="sub-item">
+                  <div class="sub-title">AUTO LEAVE &amp; PARKING - 3–5 PTS</div>
+                  <div class="sub-text">Moving off the wall in Auto (3 pts), parking in the Loading Zone at the end of Auto (5 pts), and parking at the end of the match (5 pts).</div>
+                </div>
+              </div>
+
+              <div class="guide-block">
+                <div class="block-heading">WHAT HAPPENS THROUGHOUT THE DAY?</div>
+                <div class="accent-bar"></div>
+
+                <div class="sub-item">
+                  <div class="sub-title">MORNING – INSPECTIONS</div>
+                  <div class="sub-text">Before matches start, every robot must pass strict size, weight, and safety inspections.</div>
+                </div>
+
+                <div class="sub-item">
+                  <div class="sub-title">MIDDAY – QUALIFICATION MATCHES</div>
+                  <div class="sub-text">Teams play 5 fast-paced qualification matches. Your alliance partners in one match might be your opponents in the next!</div>
+                </div>
+
+                <div class="sub-item">
+                  <div class="sub-title">THE PITS - COME VISIT US!</div>
+                  <div class="sub-text">Between matches, teams work in their "Pit" area to swap batteries, fix mechanical issues, and tweak code. Parents are welcome to walk through the pits—just be sure to wear safety glasses (usually provided near the pit entrance) whenever entering the pit area!</div>
+                </div>
+              </div>
+
+              <div class="guide-block">
+                <div class="block-heading teal">PARENT TIPS FOR TOURNAMENT DAY</div>
+                <div class="accent-bar"></div>
+
+                <div class="sub-item">
+                  <div class="sub-title">SAFETY GLASSES ARE MANDATORY IN THE PITS</div>
+                  <div class="sub-text">If you come to see the robot up close in the pit area, grab a pair of safety glasses at the door—no exceptions!</div>
+                </div>
+
+                <div class="sub-item">
+                  <div class="sub-title">EXPECT FAST TURNAROUNDS</div>
+                  <div class="sub-text">Matches run back-to-back every 6–8 minutes. If you step away for lunch, check the live match queue on FTCScout so you don't miss #30824 on the field. You may check with the team on when their next match is expected to start, though the times are often inaccurate as small delays compound.</div>
+                </div>
+
+                <div class="sub-item">
+                  <div class="sub-title">GRACIOUS PROFESSIONALISM</div>
+                  <div class="sub-text">FIRST is built on friendly competition. You'll often see students lending spare parts, tools, or code to opposing teams right before playing against them.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Left Attribution -->
+          <div class="guide-footer">Guide courtesy of URL Rampage #30824</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const logoFileInput = document.getElementById("logoFileInput");
+    const uploadDropzone = document.getElementById("uploadDropzone");
+    const uploadLabelText = document.getElementById("uploadLabelText");
+    const removeLogoBtn = document.getElementById("removeLogoBtn");
+    const logoSlot = document.getElementById("logoSlot");
+    const logoFitSelect = document.getElementById("logoFitSelect");
+
+    const teamNameInput = document.getElementById("teamNameInput");
+    const teamNumberInput = document.getElementById("teamNumberInput");
+    const leagueInput = document.getElementById("leagueInput");
+    const displayTeamName = document.getElementById("displayTeamName");
+    const displayTeamNumber = document.getElementById("displayTeamNumber");
+    const displayLeague = document.getElementById("displayLeague");
+
+    const paperSizeSelect = document.getElementById("paperSizeSelect");
+    const printableSheet = document.getElementById("printableSheet");
+
+    let currentLogoDataUrl = null;
+
+    function renderLogoSlot() {
+      if (currentLogoDataUrl) {
+        logoSlot.classList.add("has-logo");
+        logoSlot.innerHTML = `<img src="${currentLogoDataUrl}" alt="Team Logo" style="object-fit: ${logoFitSelect.value};" />`;
+        removeLogoBtn.style.display = "inline";
+      } else {
+        logoSlot.classList.remove("has-logo");
+        logoSlot.innerHTML = `<span id="logoPlaceholderText">UPLOAD<br />PHOTO<br />HERE</span>`;
+        removeLogoBtn.style.display = "none";
+        uploadLabelText.textContent = "Click or drag image to upload";
+      }
+    }
+
+    function handleImageFile(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        currentLogoDataUrl = e.target.result;
+        uploadLabelText.textContent = file.name;
+        renderLogoSlot();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    logoFileInput.addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) {
+        handleImageFile(e.target.files[0]);
+      }
+    });
+
+    logoSlot.addEventListener("click", () => {
+      logoFileInput.click();
+    });
+
+    uploadDropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      uploadDropzone.classList.add("dragover");
+    });
+
+    uploadDropzone.addEventListener("dragleave", () => {
+      uploadDropzone.classList.remove("dragover");
+    });
+
+    uploadDropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      uploadDropzone.classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleImageFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    removeLogoBtn.addEventListener("click", () => {
+      currentLogoDataUrl = null;
+      logoFileInput.value = "";
+      renderLogoSlot();
+    });
+
+    logoFitSelect.addEventListener("change", renderLogoSlot);
+
+    function updateTeamFields() {
+      displayTeamName.textContent = teamNameInput.value.trim();
+      displayTeamNumber.textContent = teamNumberInput.value.trim().replace(/^#+/, "");
+      displayLeague.textContent = leagueInput.value.trim();
+    }
+
+    teamNameInput.addEventListener("input", updateTeamFields);
+    teamNumberInput.addEventListener("input", updateTeamFields);
+    leagueInput.addEventListener("input", updateTeamFields);
+
+    paperSizeSelect.addEventListener("change", () => {
+      if (paperSizeSelect.value === "a4") {
+        printableSheet.classList.add("a4");
+      } else {
+        printableSheet.classList.remove("a4");
+      }
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      currentLogoDataUrl = null;
+      logoFileInput.value = "";
+      logoFitSelect.value = "contain";
+      teamNameInput.value = "";
+      teamNumberInput.value = "";
+      leagueInput.value = "";
+      paperSizeSelect.value = "letter";
+      printableSheet.classList.remove("a4");
+      renderLogoSlot();
+      updateTeamFields();
+    });
+
+    renderLogoSlot();
+    updateTeamFields();
+  </script>
+</body>
+</html>
